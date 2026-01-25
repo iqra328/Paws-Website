@@ -50,21 +50,76 @@
 
 // Filter by Criteria – if you want user to search/filter pets
 
-function FindPet () {
+import { useState } from "react";
 
-const petTypes = ["Dog", "Cat", "Rabbit", "Bird", "Fish"];
+function FindPet() {
+  const [pet, setPet] = useState("");
+  const [breed, setBreed] = useState("");
+
+  const petsTypes = ["Dog", "Cat", "Rabbit", "Bird", "Fish"];
+
+  const petBreeds = {
+    Dog: ["French Bulldog", "Labrador Retriever", "Golden Retriever"],
+    Cat: ["Persian", "Siamese", "Maine Coon"],
+    Rabbit: ["Holland Lop", "Netherland Dwarf", "Lionhead"],
+    Bird: ["Parakeet", "Cockatiel", "Canary"],
+    Fish: ["Goldfish", "Betta", "Guppy"],
+  };
+
+  const animalAges = {
+  Dog: ["Puppy", "Young", "Adult", "Senior"],
+  Cat: ["Kitten", "Young", "Adult", "Senior"],
+  Rabbit: ["Baby / Kit", "Young", "Adult", "Senior"],
+  Bird: ["Chick", "Young", "Adult", "Old / Senior"],
+  Fish: ["Fry", "Juvenile / Young", "Adult", "Old / Senior"]
+};
 
 
-    return(
-<div className="container"> 
-<h1>Find a pet for your self</h1>
-<select>
- {   petsTypes.map((pet) =>git status
-)}
-    <option value="Type">Type</option>
-</select>
-</div>
-    )
-}
+  return (
+    <div className="container">
+      <h1>Find a pet for yourself</h1>
 
-export default FindPet
+      {/* Pet Select */}
+      <select value={pet} onChange={(e) => { setPet(e.target.value); setBreed(""); }}>
+        <option value="">Select Pet</option>
+        {petsTypes.map((p, i) => (
+          <option value={p} key={i}>
+            {p}
+          </option>
+        ))}
+      </select>
+
+      {/* Breed Select */}
+      {pet && petBreeds[pet] && (
+        <select value={breed} onChange={(e) => setBreed(e.target.value)} name={`${pet}Type`}>
+          <option value="">Select {pet} Breed</option>
+          {petBreeds[pet].map((b, i) => (
+            <option value={b} key={i}>
+              {b}
+            </option>
+          ))}
+        </select>
+      )}
+
+            {/* Age Select */}
+      {pet && petBreeds[pet] &&  (
+        <select value={breed} onChange={(e) => setBreed(e.target.value)} name={`${pet}Type`}>
+          <option value="">Select {pet} Breed</option>
+          {petBreeds[pet].map((b, i) => (
+            <option value={b} key={i}>
+              {b}
+            </option>
+          ))}
+        </select>
+      )}
+    </div>
+
+
+
+  );//rerurn bracket
+}// function bracket
+
+export default FindPet;
+
+
+
