@@ -1,0 +1,59 @@
+.findpetBox {
+  margin: 40px auto;
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 16px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.heading {
+  display: flex;
+  margin-bottom: 20px;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Inputs */
+.inputBox {
+  padding: 9px 10px;
+  width: 320px;
+  border-radius: 10px;
+  box-shadow: 2px 3px 6px rgb(135, 133, 133);
+  border: none;
+}
+
+/* Size + personality wrapper */
+.boxone {
+  display: flex;
+}
+
+/* Checkbox column */
+.checkboxGroup {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 2px 3rem;
+  width: 100% !important;
+}
+
+.formRow {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+
+.formRow-t {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start !important;
+  gap: 30px;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+
