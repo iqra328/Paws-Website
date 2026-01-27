@@ -1,4 +1,4 @@
-import FindPet from '../components/FindPet';
+import FindPet from '../components/DocAppointment.jsx';
 
 function home() {
     return(
